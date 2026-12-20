@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="InvoicePro - Create, manage and download professional invoices easily.">
+
+    <title>InvoicePro | Smart Invoice Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>Invoice<span>Pro.</span></h2>
+                <p>CREATE · MANAGE · DOWNLOAD</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#create-invoice" class="nav-link" data-page="create-invoice">
+                    <span>＋</span> Create Invoice
+                </a>
+
+                <a href="#my-invoices" class="nav-link" data-page="my-invoices">
+                    <span>▤</span> My Invoices
+                </a>
+
+                <a href="#templates" class="nav-link" data-page="templates">
+                    <span>▧</span> Templates
+                </a>
+
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Professional Invoices.</p>
+                <p>A Smarter Way.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="search-wrapper">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch"
+                        placeholder="Search invoices...">
+                </div>
+
+                <div class="topbar-profile">
+                    <span class="profile-avatar">SK</span>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section active" id="dashboard">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <h1>Welcome back, Creator!</h1>
+                        <p>Create professional invoices in seconds.</p>
+                    </div>
+
+                    <button class="primary-button" data-navigate="create-invoice">
+                        + Create New Invoice
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Invoices</span>
+                            <span class="stat-icon">▤</span>
+                        </div>
+
+                        <h2 id="totalInvoices">0</h2>
+                        <p class="stat-growth">↑ 12% <span>vs last month</span></p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Invoiced</span>
+                            <span class="stat-icon">₹</span>
+                        </div>
+
+                        <h2 id="totalInvoiced">₹0</h2>
+                        <p class="stat-growth">↑ 18% <span>vs last month</span></p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Paid</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+
+                        <h2 id="paidInvoices">0</h2>
+                        <p class="stat-growth">↑ 8% <span>vs last month</span></p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+
+                        <h2 id="pendingInvoices">0</h2>
+                        <p class="stat-growth">↓ 2% <span>vs last month</span></p>
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD MAIN GRID -->
+                <div class="dashboard-grid">
+
+                    <!-- LEFT COLUMN -->
+                    <div class="dashboard-left">
+
+                        <!-- REVENUE CHART -->
+                        <section class="content-card revenue-card">
+
+                            <div class="section-heading">
+                                <div>
+                                    <h3>Revenue Overview</h3>
+                                    <p>Your business performance</p>
+                                </div>
+
+                                <select id="revenuePeriod">
+                                    <option value="6">Last 6 Months</option>
+                                    <option value="12">Last 12 Months</option>
+                                </select>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+
+                        </section>
+
+
+                        <!-- RECENT INVOICES -->
+                        <section class="content-card recent-invoices" id="recentInvoices">
+
+                            <div class="section-heading">
+                                <div>
+                                    <h3>Recent Invoices</h3>
+                                    <p>Keep track of your latest invoices</p>
+                                </div>
+
+                                <button class="text-button" data-navigate="my-invoices">
+                                    View All →
+                                </button>
+                            </div>
+
+                            <div class="table-wrapper">
+
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice No.</th>
+                                            <th>Customer</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="recentInvoicesBody">
+                                        <tr>
+                                            <td colspan="6" class="empty-state">
+                                                No invoices created yet.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- TEMPLATE GALLERY -->
+                        <section class="content-card template-section" id="templateGallery">
+
+                            <div class="section-heading">
+                                <div>
+                                    <h3>Choose Template</h3>
+                                    <p>Give your invoices a professional look</p>
+                                </div>
+
+                                
+                            </div>
+
+                            <div class="template-grid">
+
+                                <button class="template-card" data-template="classic">
+                                    <div class="template-preview classic">
+                                        <span>INVOICE</span>
+                                        <div class="preview-lines"></div>
+                                    </div>
+                                    <span>Classic</span>
+                                </button>
+
+                                <button class="template-card" data-template="modern">
+                                    <div class="template-preview modern">
+                                        <span>INVOICE</span>
+                                        <div class="preview-lines"></div>
+                                    </div>
+                                    <span>Modern</span>
+                                </button>
+
+                                <button class="template-card" data-template="elegant">
+                                    <div class="template-preview elegant">
+                                        <span>INVOICE</span>
+                                        <div class="preview-lines"></div>
+                                    </div>
+                                    <span>Elegant</span>
+                                </button>
+
+                                <button class="template-card" data-template="minimal">
+                                    <div class="template-preview minimal">
+                                        <span>INVOICE</span>
+                                        <div class="preview-lines"></div>
+                                    </div>
+                                    <span>Minimal</span>
+                                </button>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <div id="dashboardInvoicePlaceholder" hidden></div>
+                    <div id="dashboardInvoiceArea">
+                    <!-- RIGHT COLUMN: CREATE INVOICE -->
+                    <section class="content-card invoice-form-card"
+                        id="invoiceFormCard">
+
+                        <div class="section-heading">
+                            <div>
+                                <h3>Create Your Invoice</h3>
+                                <p>Fill in the details below</p>
+                            </div>
+                        </div>
+
+
+                        <form id="invoiceForm">
+
+                            <!-- BUSINESS DETAILS -->
+                            <div class="form-group">
+                                <label for="businessName">Business Name</label>
+                                <input type="text" id="businessName"
+                                    value="XYZ Studio"
+                                    placeholder="Your business name" required>
+                            </div>
+
+
+                            <!-- CUSTOMER DETAILS -->
+                            <div class="form-group">
+                                <label for="customerName">Customer Name</label>
+                                <input type="text" id="customerName"
+                                    placeholder="Customer or company name" required>
+                            </div>
+
+
+                            <!-- DATES -->
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="invoiceDate">Invoice Date</label>
+                                    <input type="date" id="invoiceDate" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dueDate">Due Date</label>
+                                    <input type="date" id="dueDate" required>
+                                </div>
+
+                            </div>
+
+
+                            <!-- INVOICE ITEMS -->
+                            <div class="items-section">
+
+                                <div class="section-heading">
+                                    <h4>Add Items</h4>
+                                    <button type="button" class="text-button"
+                                        id="addItemBtn">
+                                        + Add Item
+                                    </button>
+                                </div>
+
+                                <div class="items-header">
+                                    <span>Item</span>
+                                    <span>Qty</span>
+                                    <span>Price</span>
+                                    <span>Total</span>
+                                    <span></span>
+                                </div>
+
+                                <div id="invoiceItems">
+
+                                    <div class="invoice-item">
+
+                                        <input type="text" class="item-name"
+                                            placeholder="Item name" required>
+
+                                        <input type="number" class="item-qty"
+                                            value="1" min="1" required>
+
+                                        <input type="number" class="item-price"
+                                            value="0" min="0" step="0.01" required>
+
+                                        <span class="item-total">₹0.00</span>
+
+                                        <button type="button"
+                                            class="remove-item"
+                                            aria-label="Remove item">×</button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DISCOUNT AND TAX -->
+                            <div class="form-row tax-row">
+
+                                <div class="form-group">
+                                    <label for="discount">Discount (%)</label>
+                                    <input type="number" id="discount"
+                                        value="0" min="0" max="100">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tax">Tax (GST %)</label>
+                                    <input type="number" id="tax"
+                                        value="18" min="0" max="100">
+                                </div>
+
+                            </div>
+
+
+                            <!-- TOTAL -->
+                            <div class="invoice-total">
+
+                                <div>
+                                    <span>Subtotal</span>
+                                    <strong id="subtotal">₹0.00</strong>
+                                </div>
+
+                                <div>
+                                    <span>Discount</span>
+                                    <strong id="discountAmount">₹0.00</strong>
+                                </div>
+
+                                <div>
+                                    <span>GST</span>
+                                    <strong id="taxAmount">₹0.00</strong>
+                                </div>
+
+                                <div class="grand-total">
+                                    <span>Total Amount</span>
+                                    <strong id="totalAmount">₹0.00</strong>
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACTION BUTTONS -->
+                            <div class="form-actions">
+
+                                <button type="button" class="secondary-button"
+                                    id="downloadInvoiceBtn">
+                                    Download PDF
+                                </button>
+
+                                <button type="submit" class="primary-button">
+                                    Save Invoice
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    </div>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    Professional Invoices. A Smarter Way.
+                </footer>
+
+            </section>
+
+
+            
+             <!-- CREATE INVOICE PAGE -->
+             <section class="page-section" id="create-invoice">
+
+             <div class="page-heading">
+             <h1>Create Invoice</h1>
+             <p>Create a professional invoice for your customer.</p>
+            </div>
+
+            <div id="createInvoicePageContent"></div>
+
+            </section>
+
+
+            <!-- MY INVOICES PAGE -->
+            <section class="page-section" id="my-invoices">
+
+                <div class="page-heading">
+                    <h1>My Invoices</h1>
+                    <p>Manage all your created invoices.</p>
+                </div>
+
+                <div class="content-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice No.</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allInvoicesBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        No invoices created yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- TEMPLATES PAGE -->
+            
+           <section class="page-section" id="templates">
+
+           <div class="page-heading">
+          <h1>Choose Your Invoice Template</h1>
+          <p>Explore our professionally designed invoice templates and select the perfect style for your business.</p>
+         </div>
+
+         <div class="templates-page-grid">
+
+        <button class="template-page-card" data-template="classic">
+            <div class="template-preview classic">
+                <span>INVOICE</span>
+                <div class="preview-lines"></div>
+            </div>
+            <strong>Classic</strong>
+            <span class="use-template-label">Use Template</span>
+        </button>
+
+        <button class="template-page-card" data-template="modern">
+            <div class="template-preview modern">
+                <span>INVOICE</span>
+                <div class="preview-lines"></div>
+            </div>
+            <strong>Modern</strong>
+            <span class="use-template-label">Use Template</span>
+        </button>
+
+        <button class="template-page-card" data-template="elegant">
+            <div class="template-preview elegant">
+                <span>INVOICE</span>
+                <div class="preview-lines"></div>
+            </div>
+            <strong>Elegant</strong>
+            <span class="use-template-label">Use Template</span>
+        </button>
+
+        <button class="template-page-card" data-template="minimal">
+            <div class="template-preview minimal">
+                <span>INVOICE</span>
+                <div class="preview-lines"></div>
+            </div>
+            <strong>Minimal</strong>
+            <span class="use-template-label">Use Template</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+
+            <!-- SETTINGS PAGE -->
+            <section class="page-section" id="settings">
+
+                <div class="page-heading">
+                    <h1>Settings</h1>
+                    <p>Manage your business preferences.</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Business Information</h3>
+
+                    <div class="form-group">
+                        <label for="settingsBusinessName">Business Name</label>
+                        <input type="text" id="settingsBusinessName"
+                            placeholder="Enter business name">
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
